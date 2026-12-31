@@ -1,0 +1,60 @@
+from operator import index
+
+import pandas as pd
+import numpy as np
+
+vs=pd.DataFrame({
+    "no":[145,45,12,63,678,674,34,8,9,3,2,23,853,1963,146,1745,152,2654,2656,54],
+    "ad":["ege","ahmet","alper","tugba","elif","omer","rifki","yesim","afra","alara","nil","selim","muhammed","semih","kuzey","kerem","nadir","ali","haktan","mavi"],
+    "yas":[14,15,14,15,16,15,16,14,16,15,15,16,14,16,15,16,16,17,14,17],
+    "sinif":[8,9,8,9,10,9,10,9,8,10,9,10,9,8,9,8,10,10,9,10,],
+    "mat":[95,80,45,76,34,68,2,32,87,32,51,36,58,24,74,35,24,76,53,75],
+    "fizik":[54,76,23,54,76,87,15,23,86,35,83,73,25,74,25,75,92,72,100,100],
+    "kod":[97,94,92,94,95,97,100,100,79,86,84,83,98,99,34,23,100,87,84,100],
+    "devam":[1,2,24,6,4,7,7,9,0,0,0,15,23,5,7,9,12,18,3,7,]
+})
+vs.to_csv("veri_seti.csv",index=False)
+csv_vs = pd.read_csv("veri_seti.csv")
+print("ILK 5\n",csv_vs.head())
+print("SON 5\n",csv_vs.tail())
+print("Mat ortalamasi:",vs["mat"].mean())
+print("Fizik ortalamasi:",vs["fizik"].mean())
+print("Kod ortalamasi:",vs["kod"].mean())
+print("Kodda 80 in ustunde alanlar: \n",vs[vs["kod"]>80])
+print("Devamsizligi bes gunden fazla olanlar: \n",vs[vs["devam"]>5])
+csv_vs["ortalama"]=vs[["mat","fizik","kod"]].mean(axis=1)
+print(csv_vs)
+print(csv_vs.sort_values(by="ortalama",ascending=False))
+print(csv_vs.groupby("sinif")["ortalama"].mean())
+print(csv_vs[csv_vs["ortalama"]<50])
+vs2=pd.DataFrame({
+    "no":[145,45,np.nan,63,678,674,34,8,9,3,2,23,853,1963,146,1745,152,2654,54,54],
+    "ad":["ege","ahmet","alper","tugba","elif","omer","rifki","yesim","afra","alara","nil","selim","muhammed","semih","kuzey","kerem","nadir","ali","mavi","mavi"],
+    "yas":[14,15,np.nan,15,16,15,16,14,16,15,15,16,14,16,15,16,16,17,17,17],
+    "sinif":[8,9,8,9,10,9,10,9,8,10,9,10,9,8,np.nan,8,"tutarsiz sinif isimleri",10,10,10,],
+    "mat":[95,80,45,76,np.nan,68,2,32,87,32,51,36,58,24,74,35,24,76,75,75],
+    "fizik":[54,76,-32,54,76,87,15,23,np.nan,35,83,73,25,74,235,75,92,72,100,100],
+    "kod":[97,94,92,94,95,97,100,100,79,86,84,83,98,99,34,23,100,87,100,100],
+    "devam":[1,2,24,6,4,7,7,9,0,0,0,15,np.nan,5,7,9,12,18,7,7,]
+})
+print(vs2.isnull())
+vs2=vs2.drop_duplicates()
+vs2=vs2.dropna()
+print(vs2)
+vs2["mat"]=vs2["mat"].fillna(
+    vs2["mat"].mean()
+)
+vs2["no"]=vs2["no"].fillna(
+    vs2["no"].mean()
+)
+vs2["kod"]=vs2["kod"].fillna(
+    vs2["kod"].mean()
+)
+vs2["fizik"]=vs2["fizik"].fillna(
+    vs2["fizik"].mean()
+)
+vs2["devam"]=vs2["devam"].fillna(
+    vs2["devam"].mean()
+)
+print(vs2)
+vs2.to_csv("veri_seti.csv2")
