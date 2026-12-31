@@ -1,0 +1,70 @@
+from os.path import sep
+import numpy as np
+################################################################################
+dizi1=np.arange(1,101)
+cift_dizi1=dizi1[dizi1%2==0]
+dizi1_50=dizi1[dizi1>50]
+print(dizi1**2)
+print(dizi1_50)
+print(dizi1.mean())
+print(dizi1.std())
+print(dizi1.sum())
+print(cift_dizi1)
+print(dizi1)
+print(dizi1.reshape(10,10))
+matris1=np.random.randint(1,100,9)
+matris1=matris1.reshape(3,3)
+matris2=np.random.randint(1,100,9)
+matris2=matris2.reshape(3,3)
+print(matris1)
+print(matris2)
+print(matris1+matris2)
+print(matris1-matris2)
+print(matris1[1,2]*matris2[2,0])
+print(matris1[2,0])
+print(matris1.transpose())
+print(np.mean(matris1[0]))
+print(np.mean(matris1[1]))
+print(np.mean(matris1[2]))
+print(np.mean(matris1[:,0]))
+print(np.mean(matris1[:,1]))
+print(np.mean(matris1[:,2]))
+print(np.mean(matris2[0]))
+print(np.mean(matris1[1]))
+print(np.mean(matris1[2]))
+print(np.mean(matris2[:,0]))
+print(np.mean(matris2[:,1]))
+print(np.mean(matris2[:,2]))
+sinav=np.random.randint(0,101,150)
+sinav=sinav.reshape(30,5)
+print(sinav)
+kutu4=0
+kutu5=0
+kutu6=101
+kutu7=0
+for i in range(1,6):
+    print("{}. sinavin ortalamasi:".format(i),np.mean(sinav[:,i-1]))
+    if np.mean(sinav[:,i-1])>kutu4:
+        kutu4=np.mean(sinav[:,i-1])
+        kutu5=i
+    if np.mean(sinav[:, i - 1]) < kutu6:
+        kutu6=np.mean(sinav[:, i - 1])
+        kutu7=i
+print("En kolay sinav:", kutu5)
+print("En zor sinav:", kutu7)
+kutu=0
+kutu1=0
+kutu2=[]
+kutu3=0
+for i in range(1,31):
+    print(i,". ogrencinin sinav ortalamasi: ",np.mean(sinav[i-1]),sep="")
+    if np.mean(sinav[i-1])<50:
+        kutu2.append(i)
+    if np.mean(sinav[i-1])>85:
+        kutu3=kutu3+1
+    if np.mean(sinav[i-1])>kutu:
+        kutu=np.mean(sinav[i-1])
+        kutu1=i
+print("En yuksek ortalamasi olan ogrenci {}. ogrenci {} ortalamasiyla".format(kutu1,kutu))
+print("sinifta kalanlar:",kutu2)
+print("85 ustu:",kutu3)
